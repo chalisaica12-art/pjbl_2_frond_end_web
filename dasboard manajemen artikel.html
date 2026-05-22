@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin Manajemen Artikel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!--membuat semua class pakai tailwind-->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Warna dasar admin dashboard
+                        'sejiwa-dark': '#4A2C18',
+                        'sejiwa-medium': '#6B3E23',
+                        'sejiwa-light': '#A3826F',
+                        // Warna khusus untuk manajemen artikel
+                        'primary-blue': '#4a2c18',
+                        'status-draft': '#fcd34d',
+                        'status-published': '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CSS umum untuk sidebar dan layout */
+        .sidebar {
+            width: 250px; 
+            flex-shrink: 0;
+            background-color: #4A2C18; 
+            padding: 2rem 0.5rem;
+            color: white;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2); 
+            
+            position: fixed; 
+            top: 0;
+            left: -275px; /* ini untuk sembunyi */
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: left 0.3s ease-in-out; 
+        }
+        
+        .sidebar.is-open {
+            left: 0; 
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        .overlay.is-active {
+            display: block;
+        }
+
+        .main-content-area {
+            flex-grow: 1;
+            padding: 1rem; 
+            width: 100%;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: #4A2C18; 
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+        }
+        .menu-toggle:hover {
+            background-color: #e0e0e0;
+        }
+        .menu-toggle svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        
+        /* Desktop Layout */
+        @media (min-width: 1024px) {
+            body {
+                display: flex; 
+                flex-direction: row; 
+            }
+            .sidebar {
+                position: sticky;
+                left: 0;
+                top: 0;
+                height: 100vh; 
+                box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); 
+                z-index: 10;
+                left: 0 !important; 
+            }
+            .menu-toggle {
+                display: none; 
+            }
+            
+            .main-content-area {
+                margin-left: 5px;
+                padding: 2rem;
+            }
+            .overlay.is-active {
+                display: none; 
+            }
+        }
+
+        /* Styling Navigasi */
+        .sidebar-header {
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .nav-item a:hover {
+            background-color: #6B3E23;
+            color: white;
+        }
+        .nav-item .active {
+            background-color: #A3826F; 
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .icon {
+            fill: currentColor;
+            margin-right: 0.75rem;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        
+        /* Header Konten */
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        @media (min-width: 1024px) {
+            .main-header {
+                position: static;
+                border-bottom: none;
+            }
+        }
+        .logo-img {
+            width: 3rem; 
+            height: 3rem; 
+            border-radius: 50%;
+            margin-right: 0.75rem;
+            position: static;
+            top: auto;
+        }
+        .logo-text-img{
+            height: 55px;
+            width: auto;
+            margin-left: -20px;
+            position: static;
+            top: auto;
+            position: relative;
+            bottom: 5px;
+        }
+        
+        /* Table Styling */
+        .article-table-container {
+            padding: 1rem; 
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow-x: auto; 
+            margin-top: 1.5rem; 
+        }
+        @media (min-width: 640px) {
+             .article-table-container {
+                 padding: 2rem; 
+             }
+        }
+        
+        .article-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px; 
+        }
+        .article-table th, .article-table td {
+            padding: 1rem 0.5rem;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        .article-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+            color: #4A2C18;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        .table-header-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .table-header-controls {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!--SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1 style="font-size: 1.5rem; font-weight: 700;">Sejiwa Admin</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item">
+                    <!-- Link ke Dashboard -->
+                    <a href="dasboard admin.html" id="navDashboard">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9v-5h2v5zm4 0h-2v-5h2v5zm-5-8H9V7h2v2zm4 0h-2V7h2v2z"/></svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <!-- Link Aktif: Manajemen Artikel -->
+                    <a href="dasboard manajemen artikel.html" class="active" id="navManajemenArtikel">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H6c-.55 0-1-.45-1-1v-4h14v4c0 .55-.45 1-1 1zm0-6H5V6c0-.55.45-1 1-1h12c.55 0 1 .45 1 1v7zM7 9h2v2H7z"/></svg>
+                        Manajemen Artikel
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <!-- Link ke Data User -->
+                    <a href="dasboard data user.html" id="navDataUser">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        Data User
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- AREA KONTEN UTAMA -->
+    <div class="main-content-area" id="main-content">
+
+        <header class="main-header">
+            <!-- TOMBOL BURGER -->
+            <button id="sidebarToggle" class="menu-toggle" aria-controls="sidebar" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+            </button>
+            
+            <div class="flex items-center">
+                 <img 
+                    src="gambarpjbl2/logopjbl.png" 
+                    alt="Logo Sejiwa" 
+                    class="logo-img"
+                    
+                >
+                <img src="gambarpjbl2/nama logo.png"
+                    alt="namaweb text" class="logo-text-img"
+                    
+                >
+            </div>
+            
+        </header>
+
+        <!--  MANAJEMEN ARTIKEL -->
+        <main class="p-2 sm:p-0">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-6">Manajemen Artikel</h1>
+            
+            <div class="article-table-container">
+                
+                <!-- Search and Add Button -->
+                <div class="table-header-controls">
+                    <input type="text" id="search-input" placeholder="Cari Judul, Kategori, atau Penulis..." class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-150" onkeyup="filterArticles()">
+                    
+                    <button id="add-article-btn" class="flex items-center justify-center bg-primary-blue text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition duration-150 ease-in-out whitespace-nowrap min-w-[200px]">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Tambah Artikel Baru
+                    </button>
+                </div>
+
+                <!-- Articles Table -->
+                <div class="overflow-x-auto">
+                    <table class="article-table divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">JUDUL ARTIKEL</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider hidden sm:table-cell">KATEGORI</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider hidden md:table-cell">PENULIS</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">STATUS</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider hidden lg:table-cell">TANGGAL TERBIT</th>
+                                <th scope="col" class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="articles-table-body" class="bg-white divide-y divide-gray-200">
+                            <!-- Rows will be injected by JS -->
+                        </tbody>
+                    </table>
+                    <div id="no-results" class="hidden text-center p-6 text-gray-500">
+                        Tidak ada artikel yang cocok dengan kriteria pencarian.
+                    </div>
+                </div>
+
+                <footer class="mt-8 text-center text-sm text-gray-500">
+                    
+                </footer>
+            </div>
+
+        </main>
+    </div>
+    
+    <!-- OVERLAY (untuk menutup sidebar saat diklik di luar) -->
+    <div class="overlay" id="sidebarOverlay"></div>
+
+    <!-- Custom Alert Modal (Ganti window.alert) -->
+    <div id="custom-alert-modal" class="fixed inset-0 bg-gray-600 bg-opacity-75 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-11/12 max-w-sm transform scale-95 transition-transform duration-300">
+            <h3 class="text-xl font-bold text-gray-800 mb-4" id="modal-title"></h3>
+            <p class="text-gray-600 mb-6" id="modal-message"></p>
+            <div class="flex justify-end">
+                <button id="modal-ok-btn" class="bg-primary-blue text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-150">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Dummy
+        const articles = [
+            { id: 1, title: "Proklamasi Kemerdekaan", category: "Sejarah", author: "Rudianto", status: "Published", publishDate: "2024-11-10" },
+            { id: 2, title: "Biografi Ir.Soekarno", category: "Biografi Tokoh", author: "Anita", status: "Published", publishDate: "2024-11-05" },
+            { id: 3, title: "Peristiwa G30S/PKI", category: "Sejarah", author: "Bambang", status: "Draft", publishDate: "2024-11-15" },
+            { id: 4, title: "Pertempuran Ambarawa", category: "Sejarah", author: "Sari", status: "Draft", publishDate: "2024-11-20" },
+            { id: 5, title: "R.A Kartini", category: "Biografi Tokoh", author: "Dewi", status: "Published", publishDate: "2024-10-28" },
+        ];
+
+        // Referensi DOM
+        const sidebar = document.getElementById('sidebar');
+        const toggleButton = document.getElementById('sidebarToggle');
+        const overlay = document.getElementById('sidebarOverlay');
+        const tableBody = document.getElementById('articles-table-body');
+        const searchInput = document.getElementById('search-input');
+        const noResults = document.getElementById('no-results');
+        const addArticleBtn = document.getElementById('add-article-btn');
+        const modal = document.getElementById('custom-alert-modal');
+        const modalOkBtn = document.getElementById('modal-ok-btn');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+
+        // --- Fungsionalitas Sidebar ---
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('is-open');
+            overlay.classList.toggle('is-active');
+            const isExpanded = sidebar.classList.contains('is-open');
+            toggleButton.setAttribute('aria-expanded', isExpanded);
+        }
+
+        function setupSidebarListeners() {
+            if (toggleButton) toggleButton.addEventListener('click', toggleSidebar);
+            if (overlay) overlay.addEventListener('click', toggleSidebar);
+        }
+        
+        // Atur posisi awal untuk mobile (menutup jika lebar <= 1024px)
+        function checkViewport() {
+            if (window.innerWidth >= 1024) {
+                // Desktop: Pastikan sidebar terbuka
+                sidebar.classList.remove('is-open'); // Karena default CSS desktop sudah open
+                overlay.classList.remove('is-active'); 
+                // Di desktop, kita tidak menggunakan properti 'left' untuk translate,
+                // melainkan margin di main-content-area
+            } else {
+                // Mobile: Pastikan sidebar tertutup secara default
+                if (!sidebar.classList.contains('is-open')) {
+                    sidebar.classList.remove('is-open'); 
+                    overlay.classList.remove('is-active');
+                }
+            }
+        }
+        
+        window.addEventListener('resize', checkViewport);
+        
+        // --- Fungsionalitas Modal (Mengganti alert()) ---
+
+        function alertModal(message, title = 'Notifikasi') {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+
+            // Show modal with animation
+            setTimeout(() => {
+                modal.classList.add('opacity-100', 'pointer-events-auto');
+                modal.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modal.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+        }
+        
+        if (modalOkBtn) modalOkBtn.onclick = closeModal;
+
+        // --- Fungsionalitas Tabel Artikel ---
+
+        /**
+         * Renders the articles array into the HTML table.
+         */
+        function renderArticles(filteredArticles) {
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = ''; 
+
+            if (filteredArticles.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            filteredArticles.forEach(article => {
+                const statusClass = article.status === 'Published' 
+                    ? 'bg-status-published text-white' 
+                    : 'bg-status-draft text-gray-800';
+
+                const statusText = article.status === 'Published' ? 'Published' : 'Draft';
+                
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50 transition duration-100';
+                
+                row.innerHTML = `
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+                        ${article.title}
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 hidden sm:table-cell">
+                        ${article.category}
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 hidden md:table-cell">
+                        ${article.author}
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                            ${statusText}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 hidden lg:table-cell">
+                        ${article.publishDate}
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap text-center text-sm font-medium">
+                        <button onclick="handleEdit(${article.id})" class="text-primary-blue hover:text-blue-700 font-semibold mr-2 p-1 rounded-md hover:bg-blue-50 transition duration-150">
+                            Edit
+                        </button>
+                        <button onclick="handleDelete(${article.id})" class="text-red-600 hover:text-red-900 font-semibold p-1 rounded-md hover:bg-red-50 transition duration-150">
+                            Hapus
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        /**
+         * Filters articles based on the search input value.
+         */
+        window.filterArticles = function() { 
+            const searchTerm = searchInput.value.toLowerCase();
+            const filtered = articles.filter(article => 
+                article.title.toLowerCase().includes(searchTerm) ||
+                article.category.toLowerCase().includes(searchTerm) ||
+                article.author.toLowerCase().includes(searchTerm) ||
+                article.status.toLowerCase().includes(searchTerm)
+            );
+            renderArticles(filtered);
+        }
+
+        /**
+         * Placeholder function for the Edit action.
+         */
+        window.handleEdit = function(id) { 
+            alertModal(`Anda memilih untuk mengedit artikel ID ${id}.`, 'Aksi Edit Artikel');
+        }
+
+        /**
+         * Placeholder function for the Delete action.
+         */
+        window.handleDelete = function(id) { 
+            alertModal(`Artikel ID ${id} akan dihapus. Ini hanyalah simulasi.`, 'Aksi Hapus Artikel');
+        }
+
+        // --- Initialisation ---
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSidebarListeners();
+            checkViewport();
+            
+            // Render tabel saat halaman dimuat
+            renderArticles(articles);
+            
+            if (addArticleBtn) {
+                addArticleBtn.onclick = () => {
+                    alertModal("Tombol 'Tambah Artikel Baru' diklik. Halaman input akan muncul di aplikasi nyata.", 'Aksi Tambah Artikel');
+                };
+            }
+        });
+    </script>
+</body>
+</html>

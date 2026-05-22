@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isi Sampul Artikel 2 - Bandung Lautan Api</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reset Default Browser */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; 
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f7f7f7; 
+        }
+        /* Navbar */
+        header {
+            height: 50px; 
+            background-color: #4a2c18; 
+            color: #f7f7f7; 
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo-img{
+            height:40px;
+            width: auto;
+        }
+        .logo-text-img{
+            height: 70px;
+            width: auto;
+            margin-left: -12px;
+            position: relative;
+            top: -2px;
+        }
+        
+        /* Dropdown Desktop */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 35px;
+            left: -20px;
+            background: #724636;
+            border : none;
+            width: 150px; 
+            padding: 7px; 
+            display: none;
+            flex-direction: column;
+            border-radius: 8px;
+            gap: 0px;
+        }
+
+        .dropdown-inner {
+            background: #ffffff;
+            border-radius: 8px ;
+            border: 2px solid #724636;
+            padding: 2px 0; 
+            overflow: hidden;
+        }
+
+        .dropdown-inner a {
+            color: #000;
+            padding: 2px 0;
+            font-size: 14px;
+            display: block;
+            text-align: center;
+        }
+
+        .dropdown-separator {
+            height: 8px;
+            background: #724636;
+            margin: 0;
+        }
+
+        /* Navbar Desktop Styling */
+        nav ul {
+            display: flex; 
+            list-style: none; 
+            padding: 0;
+        }
+        nav ul li {
+            margin-left: 20px; 
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: inherit;
+            font-size: 0.95em; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            color: #a3826f; 
+        }        
+        .user-icon i {
+            font-size: 1.6em;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+        .user-icon a {
+            color: #fff;
+        }
+        .user-icon i:hover {
+            color: #a3826f;
+        } 
+        
+        /* Hamburger Menu & Sidebar Styling (Mobile) */
+        .hamburger-menu {
+            display: none; /* Default: hidden on desktop */
+            background: none;
+            border: none;
+            color: #f7f7f7;
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 5px;
+            margin-right: 10px;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 0; /* Awalnya tersembunyi */
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            right: 0;
+            background-color: #4a2c18;
+            overflow-x: hidden;
+            transition: 0.3s;
+            padding-top: 60px;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .sidebar a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 18px;
+            color: #f7f7f7;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #6d4c41;
+        }
+        
+        .sidebar .close-btn {
+            position: absolute;
+            top: 0;
+            right: 15px;
+            font-size: 36px;
+            margin-left: 50px;
+            color: #f7f7f7;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .sidebar-user-icon {
+            padding: 20px 25px;
+            border-bottom: 1px solid #6d4c41;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-user-icon a {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .sidebar-user-icon i {
+            margin-right: 10px;
+        }
+        
+        /* Dropdown Sidebar */
+        .dropdown-menu-sidebar {
+            display: none;
+            background-color: #724636;
+            padding: 5px 0;
+        }
+
+        .dropdown-menu-sidebar .dropdown-inner {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 2px solid #724636;
+            padding: 2px 0; 
+            margin: 5px 15px;
+        }
+
+        .dropdown-menu-sidebar .dropdown-inner a {
+            color: #000;
+            padding: 5px 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .dropdown-menu-sidebar .dropdown-separator {
+            height: 5px;
+            background: #724636;
+            margin: 0 15px;
+        }
+        
+         /* isi setelah navbar */
+        .content-container {
+            max-width: 1400px;
+            margin: 30px auto; 
+            padding: 25px;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            position: relative;
+            top: -30px;
+        }
+
+        /*area yang atas */
+        .article-title-bar {
+            display: flex;
+            justify-content: space-between; 
+            align-items: flex-end; 
+            margin-bottom: 20px;
+        }
+
+        /*judul besar */
+        .main-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #000;
+            line-height: 1; 
+            margin: 0;
+            padding-bottom: 35px;
+            position: relative;
+            top: 40px;
+        }
+
+        /* teks kanan detik.com*/
+        .site-name-right {
+            color: #000;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 1;
+            bottom: -10px; 
+            position: relative;
+            left: -5px;
+        }
+
+        .separator {
+            border: 0;
+            height: 1px;
+            background-color: #000;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* area card artikel */
+        .article-content {
+            display: flex;
+            gap: 30px;
+        }
+
+        /* card kiri */
+        .left-column {
+            flex-basis: 300px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            
+        }
+
+        /* card putih besar */
+        .article-card-wrapper {
+            border: 1px solid #ddd; 
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 280px;
+            max-height: 580px;
+            position: relative;
+        }
+
+        .article-icon-overlay{
+            position: absolute;
+            bottom: 12px;
+            right: 15px;
+            width: 25px;
+            z-index: 5;
+            object-fit: contain;
+        }
+        
+        /* card foto di dalam card putih*/
+        .image-box {
+            border: none;
+            padding: 0;
+            background-color: transparent;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: none; 
+            position: relative;
+            flex-grow: 1;
+            
+        }
+
+        /* gambar di dalam nya*/
+        .main-article-image {
+            width: 100%;
+            height: 100%; 
+            object-fit: cover;
+            border-radius: 6px;
+            filter: brightness(0.8);
+        }
+
+        /*card judul coklat */
+        .article-title-card {
+            background-color: #DAC6BB;
+            padding: 10px 15px;
+            text-align: center;
+            font-weight: 700; 
+            font-size: 16px;
+            border-radius: 6px;
+            color: #000;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 42px;
+            
+        }
+
+        .rating-box a{
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 100%; /* Agar tautan mengisi kotak rating */
+        }
+
+        .article-title-card:hover {
+            background-color: #e5e5e5;
+        }
+
+        /* Rating Box */
+        .rating-box {
+            background-color: #4A2C18;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 280px; /* Batasan lebar untuk rating box agar sesuai card */
+            align-self: center; /* Untuk memposisikan di tengah left-column */
+        }
+
+        .rating-box:hover {
+            background-color: #6d4c41; /* Slightly lighter on hover */
+        }
+
+        .rating-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            position: relative;
+            top: 0px;
+            
+        }
+
+        /* area kanan */
+        .right-column-description {
+            flex-grow: 1; 
+            max-height: 600px; /* Set max height for desktop */
+            overflow-y: scroll; 
+            padding-right: 20px; 
+            font-size: 16px;
+            text-align: justify;
+        }
+        
+        /* Scrollbar styling for a cleaner look */
+        .right-column-description::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .right-column-description::-webkit-scrollbar-thumb {
+            background: #c3c3c3;
+            border-radius: 10px;
+        }
+
+        .right-column-description::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+
+        .right-column-description p {
+            margin-bottom: 20px;
+        }
+
+        /* --- MEDIA QUERIES UNTUK RESPONSIVITAS --- */
+
+        /* Sembunyikan Navigasi Desktop dan Tampilkan Hamburger di Mobile */
+        @media (max-width: 1024px) {
+            nav, .desktop-user-icon {
+                display: none; /* Sembunyikan navigasi desktop dan ikon user */
+            }
+
+            .hamburger-menu {
+                display: block; /* Tampilkan ikon hamburger */
+            }
+
+            .sidebar {
+                width: 0; /* Pastikan tersembunyi */
+            }
+        }
+        
+        /* Media Query untuk tata letak di perangkat kecil (Mobile-First) */
+        @media (max-width: 768px) {
+            .content-container {
+                margin: 20px 10px;
+                padding: 15px;
+                top: 0;
+            }
+
+            .article-title-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 15px;
+            }
+            
+            .main-title {
+                font-size: 32px;
+                padding-bottom: 15px;
+                top: 0; 
+            }
+
+            .site-name-right {
+                font-size: 14px;
+                margin-top: -15px; /* Pindahkan lebih dekat ke judul */
+                position: static;
+                left: 0;
+            }
+
+            .article-content {
+                flex-direction: column; /* Tumpuk kolom kiri dan kanan */
+                gap: 30px;
+            }
+
+            /* Kolom Kiri - Card Gambar */
+            .left-column {
+                flex-basis: auto;
+                align-items: center; /* Pusatkan elemen di kolom kiri */
+            }
+            
+            .article-card-wrapper {
+                width: 100%; /* Lebar penuh di mobile */
+                max-width: 400px; /* Batasi agar tidak terlalu lebar di tablet */
+                max-height: none;
+            }
+
+            .article-title-card {
+                margin-bottom: 10px; /* Kurangi margin bawah */
+            }
+            
+            /* Gambar di dalam card */
+            .image-box {
+                height: 200px; /* Tinggi tetap untuk gambar utama */
+            }
+            
+            .main-article-image {
+                height: 100%;
+            }
+            
+            .rating-box {
+                width: 100%;
+                max-width: 400px; /* Sesuaikan dengan card wrapper */
+                left: 0;
+                align-self: center;
+                margin-top: 10px; /* Jarak dari card */
+            }
+
+            /* Kolom Kanan - Deskripsi */
+            .right-column-description {
+                max-height: none; /* Hapus batas ketinggian */
+                overflow-y: visible; /* Izinkan scroll body */
+                padding-right: 0;
+                font-size: 15px;
+            }
+        }
+        </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="gambarpjbl2/logopjbl.png"
+            alt="logo PJBL" class="logo-img">
+            <img src="gambarpjbl2/tulisan logo.png"
+            alt="namaweb text" class="logo-text-img">
+        </div>
+
+        <!-- Hamburger Menu (Mobile) -->
+        <button class="hamburger-menu" id="hamburger-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Navigasi Desktop -->
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="landing page 1.html">Beranda</a></li>
+                <li class="dropdown">
+                    <a href="#" onclick="toggleDropdown(event)">Artikel ▾</a>
+
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <a href="pencarian artikel.html">Sejarah</a></div>
+                            <div class="dropdown-separator"></div>
+                            <div class="dropdown-inner">
+                            <a href="pencarian biografi tokoh.html">Biografi Tokoh</a>
+                        </div>
+                    </div>
+
+                </li>
+                <li><a href="Favorit.html">Favorit</a></li>
+                <li><a href="rating dan ulasan.html">Ulasan</a></li>
+            </ul>
+        </nav>
+        <!-- User Icon Desktop -->
+        <div class="user-icon desktop-user-icon">
+            <a href="login user.html">
+                <i class="fas fa-user-circle"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Sidebar (Mobile) - Struktur diambil dari File 2 -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="close-sidebar-btn">&times;</button>
+        <div class="sidebar-content">
+            <!-- Icon Profile di dalam Sidebar -->
+            <div class="sidebar-user-icon">
+                <a href="login user.html" onclick="closeSidebar()">
+                    <i class="fas fa-user-circle"></i> Profil Pengguna
+                </a>
+            </div>
+            
+            <a href="landing page 1.html" onclick="closeSidebar()">Beranda</a>
+            
+            <div class="dropdown-sidebar">
+                <a href="#" onclick="toggleDropdownSidebar(event)">Artikel ▾</a>
+                <div class="dropdown-menu-sidebar" id="dropdown-menu-sidebar">
+                    <div class="dropdown-inner"><a href="pencarian artikel.html" onclick="closeSidebar()">Sejarah</a></div>
+                    <div class="dropdown-separator"></div>
+                    <div class="dropdown-inner"><a href="pencarian biografi tokoh.html" onclick="closeSidebar()">Biografi Tokoh</a></div>
+                </div>
+            </div>
+
+            <a href="Favorit.html" onclick="closeSidebar()">Favorit</a>
+            <a href="rating dan ulasan.html" onclick="closeSidebar()">Ulasan</a>
+        </div>
+    </div>
+
+    <div class="content-container">
+
+        <div class="article-title-bar">
+            <h2 class="main-title">SEJARAH</h2>
+            <span class="site-name-right">Gramedia.com</span>
+        </div>
+
+        <hr class="separator">
+
+        <div class="article-content">
+            <div class="left-column">
+                <div class="article-card-wrapper">
+                    <div class="image-box">
+                        <img src="gambarpjbl2/k jepang.jpeg" alt="Sampul Artikel Bandung Lautan Api" class="main-article-image">
+                        
+                    </div>
+                    <div class="article-title-card">
+                       Indonesia Dikuasai Jepang
+                    </div>
+                    <!-- Icon bookmark di sini -->
+                    <a href="Favorit.html">
+                    <img src="gambarpjbl2/icon baca.png" alt="icon bookmark" class="article-icon-overlay"></a>
+
+                </div>
+                <div class="rating-box">
+                    <a href="rating dan ulasan.html">
+                        <span>Rating & Ulasan</span>
+                        <img src="gambarpjbl2/logo baca.png" alt="Ikon Plus Tambah" class="rating-icon">
+                    </a>
+                </div>
+            </div>
+
+            
+            <div class="right-column-description">
+                <p>[belum diganti isi] Palagan Ambarawa atau Pertempuran Ambarawa adalah pertempuran yang terjadi antara Tentara Nasional Indonesia yang baru saja dibentuk dan Angkatan Darat Britania Raya dengan pasukan Belanda yang terjadi antara 20 Oktober 1945 dan 15 Desember 1945 di Kabupaten Semarang dan Kabupaten Magelang di Jawa Tengah, Indonesia.</p>
+                <p>Di zaman modern, 15 Desember diperingati sebagai Hari Infanteri Nasional Indonesia.</p>
+                <p>Pada tanggal 19 Oktober 1945, pasukan Sekutu di bawah komando Letnan Kolonel Edwardes mendarat di Semarang untuk melucuti senjata pasukan Jepang dan membebaskan tawanan perang yang masih ditahan di kamp-kamp di Jawa Tengah. Awalnya, pasukan tersebut disambut baik oleh pihak Indonesia karena kehadiran mereka menghentikan serangan terhadap mereka oleh pasukan Jepang sebagai balasan atas pembantaian sekitar 200 warga sipil Jepang yang dipenjara oleh "ekstremis" Indonesia di dekat Semarang. Pasukan tersebut diperintahkan untuk tetap netral dalam "masalah politik". Dalam sebuah pertemuan dengan Gubernur Jawa Tengah Wongsonegoro, dicapai kesepakatan bahwa polisi Indonesia akan diizinkan untuk menyimpan senjata mereka, tetapi warga sipil akan dilucuti senjatanya. Sebagai imbalannya, mereka setuju untuk menyediakan bahan makanan dan kebutuhan lainnya untuk kelancaran tugas Sekutu, sementara Sekutu berjanji untuk tidak mengganggu kedaulatan pemerintah saat itu.</p>
+                <p>Namun, ketika pasukan Sekutu dan NICA mulai membebaskan dan mempersenjatai tawanan perang Belanda yang dibebaskan di Ambarawa dan Magelang, banyak penduduk setempat yang marah. Hubungan semakin memburuk ketika Sekutu mulai melucuti senjata anggota Tentara Nasional Indonesia. Resimen Kedu Tengah 1 di bawah komando Letnan Kolonel M. Sarbini mulai mengepung pasukan Sekutu yang ditempatkan di Magelang sebagai balasan atas upaya pelucutan senjata mereka. Presiden Indonesia Soekarno campur tangan dalam situasi tersebut untuk meredakan ketegangan, dan Sekutu secara diam-diam meninggalkan Magelang ke benteng mereka di Ambarawa. Resimen Sarbini mengikuti Sekutu dalam pengejaran, dan kemudian bergabung dengan pasukan Indonesia lainnya dari Ambarawa, Suruh, dan Surakarta. Mundurnya pasukan Sekutu terhenti di Desa Jambu karena dihadang oleh pasukan Angkatan Muda di bawah pimpinan Oni Sastrodihardjo. Pasukan Sekutu kemudian diusir dari Desa Jambu oleh pasukan gabungan Tentara Nasional Indonesia.</p>
+                <p>Di Desa Ngipik, pasukan Sekutu kembali dicegat oleh Batalion 1 Soerjosoempeno di Ngipik dan dipaksa mundur lagi oleh Tentara Nasional Indonesia, setelah berusaha menguasai dua desa di sekitar Ambarawa. Pasukan Indonesia di bawah komando Letnan Kolonel Isdiman mencoba membebaskan kedua desa tersebut, tetapi Isdiman tewas dalam pertempuran sebelum bala bantuan tiba. Sejak kematian Letnan Kolonel Isdiman, Panglima Divisi 5 Banyumas, Kolonel Soedirman merasa kehilangan salah satu perwira terbaiknya dan dia segera turun ke medan untuk memimpin pertempuran. Kolonel Soedirman, bersumpah untuk membalas kematian Isdiman dan memanggil bala bantuan untuk mengepung posisi Sekutu di Jawa Tengah. Tanpa sepengetahuan prajuritnya, ia telah terpilih sebagai Panglima Angkatan Perang pada tanggal 12 November secara in absentia, karena ia masih bersama divisinya.</p>
+                <p><b>Pertempuran</b></p>
+                <p>Pada pagi hari tanggal 23 November 1945, pasukan Indonesia mulai menembaki pasukan Sekutu yang ditempatkan di Ambarawa. Serangan balik dari Sekutu memaksa Tentara Nasional Indonesia mundur ke Desa Bedono.</p>
+                <p>Pada tanggal 11 Desember 1945, Soedirman mengadakan pertemuan dengan beberapa komandan Angkatan Darat. Keesokan harinya pada pukul 4:30 pagi, Angkatan Darat melancarkan serangan terhadap Sekutu di Ambarawa. Artileri Indonesia menggempur posisi Sekutu, yang kemudian diserbu oleh infanteri. Ketika jalan raya Semarang-Ambarawa direbut oleh pasukan Indonesia, Soedirman segera memerintahkan pasukannya untuk memotong jalur pasokan pasukan Sekutu yang tersisa dengan menggunakan manuver penjepit.[4] Kehadiran Kolonel Soedirman memberikan semangat baru bagi pasukan Indonesia. Koordinasi terjalin antar komando sektor dan pengepungan terhadap musuh semakin ketat. Taktik yang diterapkan adalah serangan dadakan secara serentak di semua sektor. Bala bantuan terus berdatangan dari Yogyakarta, Surakarta, Salatiga, Purwokerto, Magelang, Semarang, dan lain-lain. Pertempuran berakhir empat hari kemudian pada tanggal 15 Desember 1945, ketika Indonesia berhasil menguasai kembali Ambarawa dan Sekutu mundur ke Semarang.</p>
+                <p><b>Akibat</b></p>
+                <p>Hanya tiga hari setelah kemenangan, Soedirman dipromosikan menjadi mayor jenderal dan pemilihannya sebagai Panglima Besar Tentara Keamanan Rakyat (TKR), yang berlaku surut sejak tanggal 12 November, dikukuhkan, menggantikan Oerip Soemohardjo, pemimpin sementara angkatan perang, yang ditunjuk sebagai kepala staf.</p>
+                <p></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Fungsi untuk Dropdown Desktop (Artikel) ---
+        function toggleDropdown(event) {
+            event.preventDefault();
+            const menu = document.getElementById('dropdown-menu');
+            // Menampilkan/menyembunyikan menu desktop
+            menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+        }
+
+        document.addEventListener("click", function (e) {
+            const menu = document.getElementById('dropdown-menu');
+            const dropdown = document.querySelector(".dropdown");
+
+            // Menyembunyikan dropdown desktop jika klik di luar
+            if (dropdown && !dropdown.contains(e.target)) {
+                menu.style.display = "none";
+            }
+        });
+        
+        // --- Fungsi Sidebar Mobile (Diambil dari File 2) ---
+        const sidebar = document.getElementById('sidebar');
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+        const dropdownMenuSidebar = document.getElementById('dropdown-menu-sidebar');
+
+        // Membuka sidebar
+        function openSidebar() {
+            // Mengambil lebar layar untuk menentukan lebar sidebar
+            const screenWidth = window.innerWidth;
+            let sidebarWidth = '250px';
+
+            // Jika layar sangat kecil, gunakan lebar yang proporsional
+            if (screenWidth < 350) {
+                sidebarWidth = '90%';
+            } else if (screenWidth < 450) {
+                sidebarWidth = '300px';
+            }
+            
+            sidebar.style.width = sidebarWidth;
+            document.body.style.overflow = 'hidden'; // Nonaktifkan scroll body
+        }
+
+        hamburgerBtn.addEventListener('click', openSidebar);
+        
+        // Menutup sidebar
+        closeSidebarBtn.addEventListener('click', closeSidebar);
+
+        function closeSidebar() {
+            sidebar.style.width = '0';
+            document.body.style.overflow = ''; // Aktifkan scroll body
+            // Pastikan dropdown di sidebar tertutup
+            const activeDropdown = document.querySelector('.dropdown-menu-sidebar[style*="display: block"]');
+            if(activeDropdown) {
+                activeDropdown.style.display = 'none';
+            }
+        }
+
+        // Dropdown di dalam Sidebar
+        function toggleDropdownSidebar(event) {
+            event.preventDefault();
+            const dropdown = event.target.nextElementSibling;
+            if (dropdown.style.display === 'block') {
+                dropdown.style.display = 'none';
+            } else {
+                
+                const allDropdowns = document.querySelectorAll('.dropdown-menu-sidebar');
+                allDropdowns.forEach(d => {
+                    if (d !== dropdown) {
+                        d.style.display = 'none';
+                    }
+                });
+                dropdown.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertempuran Surabaya</title>
+
+    <!-- Tambahkan baris ini agar ikon panah tampil -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Reset Default Browser */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f7f7f7;
+        }
+
+        /* Navbar */
+        header {
+            height: 50px;
+            background-color: #4a2c18;
+            color: #f7f7f7;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 35px;
+            left: -20px;
+            background: #724636;
+            border : none;
+            width: 150px; /*untuk mengecilkan lebar kotak putih*/
+            padding: 7px; /*untuk kotak luar yang coklat*/
+            display: none;
+            flex-direction: column;
+            border-radius: 8px;
+            gap: 0px;
+        }
+
+        .dropdown-inner {
+            background: #ffffff;
+            border-radius: 8px ;
+            border: 2px solid #724636;
+            padding: 2px 0; /*untuk mengecilkan tinggi kotak putih*/
+            overflow: hidden;
+        }
+
+        .dropdown-inner a {
+            color: #000;
+            padding: 2px 0;
+            font-size: 14px;
+            display: block;
+            text-align: center;
+        }
+
+        .dropdown-separator {
+            height: 8px;
+            background: #724636;
+            margin: 0;
+        }
+
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo-img{
+            height:40px;
+            width: auto;
+        }
+        .logo-text-img{
+            height: 70px;
+            width: auto;
+            margin-left: -12px;
+            position: relative;
+            top: -2px;
+        }
+        .logo i {
+            margin-right: 8px;
+            font-size: 1.4em;
+        }
+        nav ul {
+            display: flex; 
+            list-style: none; 
+            padding: 0;
+        }
+        nav ul li {
+            margin-left: 20px; 
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: inherit;
+            font-size: 0.95em; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            color: #6d4c41;
+        }        
+        .artikel-link span {
+             margin: 0 4px;
+        }
+        .user-icon i {
+            font-size: 1.6em;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+        .user-icon i:hover {
+            color: #6d4c41;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text-img {
+            height: 70px;
+            width: auto;
+            margin-left: -12px;
+            position: relative;
+            top: -2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: inherit;
+            font-size: 0.95em;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #6d4c41;
+        }
+
+        .artikel-link span {
+            margin: 0 4px;
+        }
+
+        .user-icon i {
+            font-size: 1.6em;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        .user-icon a {
+            color: #fff;
+        }
+
+        .user-icon i:hover {
+            color: #6d4c41;
+        }
+
+        /* Layout Container */
+        .container {
+            display: grid;
+            grid-template-columns: 33% 67%;
+            min-height: 100vh;
+        }
+
+        /* BAGIAN KIRI */
+        .left {
+            background: #4a2a18;
+            position: relative;
+            padding: 20px;
+            color: white;
+        }
+
+        /* FOTO TOKOH */
+        .photo-box {
+            position: absolute;
+            top: calc(40% + 40px);
+            left: 75%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            position: relative;
+        }
+
+        .photo-box img {
+            width: 100%;
+            display: block;
+            position: relative;
+            z-index: 2;
+            border-radius: 2px;
+        }
+
+        .photo-shadow {
+            position: absolute;
+            top: 8px;
+            left: 15px;
+            width: 100%;
+            height: 98%;
+            border-radius: 2px;
+            background-color: #ccc;
+            z-index: 1;
+        }
+
+        /* BAGIAN KANAN */
+        .right {
+            padding: 30px 120px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .stars span {
+            font-size: 22px;
+            color: gold;
+        }
+
+        .stars span .unfilled-star {
+            font-size: 22px;
+            color: #ccc;
+        }
+
+        p {
+            line-height: 1.6;
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        /* BUTTON */
+        .button {
+            margin-top: 25px;
+        }
+
+        .btn {
+            background: #4a2a18;
+            color: #fff;
+            padding: 12px 10px;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn img {
+            margin-left: 8px;
+            width: 18px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 40% 60%;
+            }
+
+            .right {
+                padding: 50px;
+            }
+
+            .photo-box {
+                width: 300px;
+                left: 70%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                height: 350px;
+            }
+
+            .photo-box {
+                top: 50%;
+                left: 50%;
+                width: 260px;
+                transform: translate(-50%, -50%);
+            }
+
+            .right {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-box {
+                width: 220px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="gambarpjbl2/logopjbl.png" alt="logo PJBL" class="logo-img">
+            <img src="gambarpjbl2/tulisan logo.png" alt="namaweb text" class="logo-text-img">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="landing page 1.html">Beranda</a></li>
+                <li class="dropdown">
+                    <a href="#" onclick="toggleDropdown()">Artikel ▾</a>
+
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <div class="dropdown-inner">
+                            <a href="pencarian artikel.html">Sejarah</a></div>
+                            <div class="dropdown-separator"></div>
+                            <div class="dropdown-inner">
+                            <a href="pencarian biografi tokoh.html">Biografi Tokoh</a>
+                        </div>
+                    </div>
+
+                </li>
+                <li><a href="Favorit.html">Favorit</a></li>
+                <li><a href="rating dan ulasan.html">Ulasan</a></li>
+            </ul>
+        </nav>
+
+        <div class="user-icon">
+            <a href="login user.html ">
+            <i class="fas fa-user-circle"></i>
+        </a>
+        </div>
+    </div>
+    </header>
+
+    <div class="container">
+
+        <!-- BAGIAN KIRI -->
+        <div class="left">
+            <div class="photo-box">
+                <div class="photo-shadow"></div>
+                <img src="gambarpjbl2/k suraba.jpeg" alt="Pertempuran Surabaya">
+            </div>
+        </div>
+
+        <!-- BAGIAN KANAN -->
+        <div class="right">
+            <h2>Pertempuran Surabaya</h2>
+
+            <div class="stars">
+                <span>★★★★<span class="unfilled-star">★</span></span>
+            </div>
+
+            <p>
+                [ belum diganti isi ]Sebuah pengkhianatan terbesar yang dialami bangsa Indonesia, Gerakan 30 September 1965 / PKI atau
+                G30S/PKI. Peristiwa G 30 S PKI terjadi pada malam hari tepat waktunya saat pergantian dari tanggal 30
+                Septemberhari Kamis, menjadi 1 Oktober pada hari Jumat tahun 1965 tepat tengah malam dengan melibatkan
+                Pasukan Cakrabirawa dan Anggota Partai Komunis Indonesia (PKI).<br><br>
+
+                Gerakan ini bertujuan menggulingkan pemerintahan Presiden Soekarno dan menginginkan pemerintahan
+                Indonesia menjadi pemerintahan komunis. Gerakan 30 S PKI dipimpin oleh ketua saat itu, yaitu Dipa
+                Nusantara Aidit atau sering dikenal dengan nama DN. Aidit. DN. Aidit gencar memberikan hasutan kepada
+                seluruh masyarakat supaya mendukung PKI dengan iming-iming Indonesia akan lebih maju dan sentosa. DN.
+                Aidit menurut pakar sejarah pada masa rezim Presiden Soeharto merupakan dalang utama gerakan 30 S PKI.
+            </p>
+
+            <div class="button">
+                <a class="btn" href="isi sampul artikel pertempuran surabaya.html">
+                    Baca Selengkapnya
+                    <img src="gambarpjbl2/logo baca.png" alt="">
+                </a>
+            </div>
+        </div>
+
+    </div>
+<script>
+        function toggleDropdown() {
+            const menu = document.getElementById('dropdown-menu');
+            menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+        }
+
+        document.addEventListener("click", function (e) {
+            const menu = document.getElementById('dropdown-menu');
+            const dropdown = document.querySelector(".dropdown");
+
+            if (!dropdown.contains(e.target)) {
+                menu.style.display = "none";
+            }
+        });
+    </script>
+</body>
+
+</html>

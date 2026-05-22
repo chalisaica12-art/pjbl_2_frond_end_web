@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biografi Ahmad Yani</title>
+
+  <!-- Font untuk konten -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (Tetap dipertahankan untuk ikon lain, walau ikon bookmark diganti) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f4f4;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ======================================================= */
+    /* === 1. HEADER & NAVBAR DESKTOP (TIDAK BERUBAH) === */
+    /* ======================================================= */
+
+    header {
+      height: 50px;
+      background-color: #4a2c18;
+      color: #f7f7f7;
+      padding: 0 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      z-index: 1000;
+      font-family: Arial, sans-serif;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-img {
+      height: 40px;
+      width: auto;
+    }
+
+    .logo-text-img {
+      height: 70px;
+      width: auto;
+      margin-left: -12px;
+      position: relative;
+      top: -2px;
+    }
+
+    /* Navigasi Desktop */
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 0.95em;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    nav ul li a:hover {
+      color: #d7b8a7;
+    }
+
+    /* Dropdown Desktop */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 35px;
+      left: -20px;
+      background: #724636;
+      border: none;
+      width: 150px;
+      padding: 7px;
+      display: none;
+      flex-direction: column;
+      border-radius: 8px;
+      gap: 0px;
+    }
+
+    .dropdown-inner {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 2px solid #724636;
+      padding: 6px 0;
+      overflow: hidden;
+    }
+
+    .dropdown-inner a {
+      color: #000;
+      padding: 2px 0;
+      font-size: 14px;
+      display: block;
+      text-align: center;
+    }
+
+    .dropdown-separator {
+      height: 8px;
+      background: #724636;
+      margin: 0;
+    }
+
+    .user-icon i {
+      font-size: 1.6em;
+      cursor: pointer;
+      margin-right: 15px;
+      color: #f7f7f7; /* Memastikan ikon terlihat */
+    }
+    .user-icon a {
+      color: #ffffff;
+    }
+
+    /* ======================================================= */
+    /* === 2. SIDEBAR & HAMBURGER (UNTUK MOBILE) === */
+    /* ======================================================= */
+
+    .hamburger-menu {
+        display: none; /* Default: hidden on desktop */
+        background: none;
+        border: none;
+        color: #f7f7f7;
+        font-size: 1.5em;
+        cursor: pointer;
+        padding: 5px;
+        margin-right: 10px;
+    }
+
+    .sidebar {
+        height: 100%;
+        width: 0; /* Awalnya tersembunyi */
+        position: fixed;
+        z-index: 1001;
+        top: 0;
+        right: 0;
+        background-color: #4a2c18;
+        overflow-x: hidden;
+        transition: 0.3s;
+        padding-top: 60px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .sidebar a {
+        padding: 15px 25px;
+        text-decoration: none;
+        font-size: 18px;
+        color: #f7f7f7;
+        display: block;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        background-color: #6d4c41;
+    }
+    
+    .sidebar .close-btn {
+        position: absolute;
+        top: 0;
+        right: 15px;
+        font-size: 36px;
+        margin-left: 50px;
+        color: #f7f7f7;
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+
+    .sidebar-user-icon {
+        padding: 20px 25px;
+        border-bottom: 1px solid #6d4c41;
+        margin-bottom: 10px;
+    }
+
+    .sidebar-user-icon a {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .sidebar-user-icon i {
+        margin-right: 10px;
+    }
+    
+    /* Dropdown di dalam Sidebar */
+    .dropdown-menu-sidebar {
+        display: none;
+        background-color: #724636;
+        padding: 5px 0;
+    }
+
+    .dropdown-menu-sidebar .dropdown-inner {
+        background: #ffffff;
+        border-radius: 8px;
+        border: 2px solid #724636;
+        padding: 2px 0; 
+        margin: 5px 15px;
+    }
+
+    .dropdown-menu-sidebar .dropdown-inner a {
+        color: #000;
+        padding: 5px 10px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .dropdown-menu-sidebar .dropdown-separator {
+        height: 5px;
+        background: #724636;
+        margin: 0 15px;
+    }
+
+
+    /* ======================================================= */
+    /* === 3. TATA LETAK KONTEN BIOGRAFI === */
+    /* ======================================================= */
+
+    .container {
+      width: 1230px; /* Lebar tetap untuk desktop */
+      max-width: 95%; /* Fleksibel saat layar kecil */
+      background: #ffffff;
+      padding: 40px 55px;
+      border-radius: 14px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+      margin: 40px auto; /* Tambahkan margin atas/bawah */
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    hr {
+      margin-bottom: 28px;
+      border: 0;
+      border-top: 3px solid #000;
+    }
+
+    .content {
+      display: flex;
+      gap: 50px;
+    }
+
+    /* === CARD KIRI === */
+    .left-card {
+      width: 320px; /* Lebar tetap untuk desktop */
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.12);
+      border: 1px solid #e6e6e6;
+      position: relative;
+      flex-shrink: 0; /* Penting: mencegah card menyusut di desktop */
+    }
+
+    /* Menggunakan object-fit: contain untuk menghindari pemotongan sampul */
+    .photo {
+      width: 100%;
+      height: auto; /* Membiarkan tinggi menyesuaikan */
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      /* FIX untuk gambar sampul yang terpotong */
+      object-fit: contain; 
+    }
+
+    /* CSS untuk Ikon Favorit (Sekarang berupa IMG) */
+    .favorite-img {
+      position: absolute;
+      bottom: 5px;
+      right: 10px;
+      width: 30px; /* Ukuran gambar ikon */
+      cursor: pointer;
+      z-index: 50;
+      /* Style tambahan untuk tampilan bagus */
+      filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4)); /* Memberi sedikit bayangan agar ikon terlihat */
+    }
+
+    .person-name {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .caption {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #777;
+    }
+
+    .info-title {
+      background: #e8c9c0;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    td {
+      padding: 6px 0;
+      font-size: 14px;
+    }
+
+    td:first-child {
+      width: 35%;
+      font-weight: 600;
+    }
+
+    .right {
+      flex-grow: 1; /* Memungkinkan konten biografi mengisi ruang yang tersisa */
+      height: 580px; /* Tinggi tetap di desktop */
+      overflow-y: auto;
+      padding-right: 14px;
+      width: 70%; /* Dihapus, diganti flex-grow */
+    }
+
+    .right::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .right::-webkit-scrollbar-thumb {
+      background: #c9c9c9;
+      border-radius: 8px;
+    }
+
+    .site-name-right {
+      float: right;
+      font-weight: 600;
+      font-size: 16px;
+      margin-top: -30px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      line-height: 1.6;
+      text-align: justify; /* Tambahkan agar teks rapi */
+    }
+
+    /* ======================================================= */
+    /* === 4. MEDIA QUERIES (RESPONSIVITAS) === */
+    /* ======================================================= */
+
+    /* Navbar/Hamburger */
+    @media (max-width: 1024px) {
+        nav, .user-icon {
+            display: none; /* Sembunyikan navigasi desktop dan ikon user */
+        }
+
+        .hamburger-menu {
+            display: block; /* Tampilkan ikon hamburger */
+        }
+    }
+
+    /* Tata Letak Konten Biografi (Tablet ke bawah) */
+    @media (max-width: 900px) {
+        .container {
+            padding: 20px; /* Kurangi padding */
+            margin: 20px auto;
+        }
+
+        .content {
+            flex-direction: column; /* Tumpuk card kiri dan konten kanan */
+            gap: 30px;
+        }
+
+        .left-card {
+            width: 100%; /* Lebar penuh */
+            max-width: 400px; /* Batasi lebar untuk tampilan lebih baik di tablet */
+            margin: 0 auto;
+            order: 1; /* Card info muncul duluan (opsional, bisa diubah) */
+        }
+
+        .right {
+            width: 100%; /* Lebar penuh */
+            height: auto; /* Biarkan tinggi menyesuaikan konten */
+            padding-right: 0; /* Hapus padding scrollbar */
+            order: 2; /* Konten biografi di bawah */
+        }
+
+        /* Hapus scrollbar di konten biografi saat mode mobile */
+        .right::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        .site-name-right {
+            float: none; /* Hapus float */
+            display: block;
+            margin-top: 10px;
+            text-align: right;
+        }
+        
+        h2 {
+            font-size: 24px; /* Kecilkan ukuran judul */
+        }
+
+        hr {
+            margin-bottom: 20px;
+        }
+    }
+
+    /* Mobile Kecil */
+    @media (max-width: 500px) {
+        .container {
+            padding: 15px;
+        }
+        .left-card {
+            padding: 15px;
+        }
+        .person-name {
+            font-size: 18px;
+        }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <!-- Gambar perlu diakses via internet jika tidak ada di lingkungan saat ini -->
+    <img src="gambarpjbl2/logopjbl.png" class="logo-img" alt="Logo"> 
+    <img src="gambarpjbl2/tulisan logo.png" class="logo-text-img" alt="Nama Web">
+  </div>
+  
+  <!-- Hamburger Menu (Mobile) -->
+  <button class="hamburger-menu" id="hamburger-btn">
+      <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Navigasi Desktop -->
+  <nav class="desktop-nav">
+    <ul>
+      <li><a href="landing page 1.html">Beranda</a></li>
+
+      <li class="dropdown">
+        <a href="javascript:void(0)" onclick="toggleDropdown(event)">Artikel ▾</a>
+
+        <div class="dropdown-menu" id="dropdown-menu">
+          <div class="dropdown-inner">
+            <a href="pencarian artikel.html">Sejarah</a>
+          </div>
+
+          <div class="dropdown-separator"></div>
+
+          <div class="dropdown-inner">
+            <a href="pencarian biografi tokoh.html">Biografi Tokoh</a>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="favorit.html">Favorit</a></li>
+      <li><a href="rating dan ulasan.html">Ulasan</a></li>
+    </ul>
+  </nav>
+
+  <div class="user-icon desktop-user-icon">
+    <a href="login user.html">
+    <i class="fas fa-user-circle"></i>
+    </a>
+  </div>
+</header>
+
+<!-- Sidebar (Mobile) -->
+<div class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-sidebar-btn">&times;</button>
+    <div class="sidebar-content">
+        <!-- Icon Profile di dalam Sidebar -->
+        <div class="sidebar-user-icon">
+            <a href="login user.html" onclick="closeSidebar()">
+                <i class="fas fa-user-circle"></i> Profil Pengguna
+            </a>
+        </div>
+        
+        <a href="landing page 1.html" onclick="closeSidebar()">Beranda</a>
+        
+        <div class="dropdown-sidebar">
+            <a href="#" onclick="toggleDropdownSidebar(event)">Artikel ▾</a>
+            <div class="dropdown-menu-sidebar" id="dropdown-menu-sidebar">
+                <div class="dropdown-inner"><a href="pencarian artikel.html" onclick="closeSidebar()">Sejarah</a></div>
+                <div class="dropdown-separator"></div>
+                <div class="dropdown-inner"><a href="pencarian biografi tokoh.html" onclick="closeSidebar()">Biografi Tokoh</a></div>
+            </div>
+        </div>
+
+        <a href="favorit.html" onclick="closeSidebar()">Favorit</a>
+        <a href="rating dan ulasan.html" onclick="closeSidebar()">Ulasan</a>
+    </div>
+</div>
+
+
+<div class="container">
+
+  <h2>BIOGRAFI</h2>
+  <span class="site-name-right">Wikipedia.com</span>
+  <hr>
+
+  <div class="content">
+
+    <div class="left-card">
+      <div class="person-name">Ahmad Yani</div>
+      
+      <!-- Pastikan Anda mengganti URL gambar di bawah ini dengan gambar Ahmad Yani yang sesuai. 
+           Saya menggunakan placeholder sementara. -->
+      <img src="gambarpjbl2/k yani.jpeg" class="photo" alt="Foto Ahmad Yani">
+      
+      <div class="caption">Waktu Potret Tidak Diketahui</div>
+
+      <div class="info-title">Info Pribadi</div>
+
+      <table>
+        <tr><td>Lahir</td><td>19 Juni 1922</td></tr>
+        <tr><td>Meninggal</td><td>1 Oktober 1965 (umur 43)</td></tr>
+        <tr><td>Pekerjaan</td><td>Perwira TNI AD</td></tr>
+      </table>
+      <!-- Ikon Favorit diganti menggunakan tag <img> -->
+      <a href="favorit.html">
+        <img 
+            src="gambarpjbl2/icon baca.png" 
+            class="favorite-img" 
+            alt="Ikon Favorit (Bookmark)"
+            title="Tambahkan ke Favorit"
+        >
+      </a>
+    </div>
+
+    <div class="right">
+      <h2>Ahmad Yani</h2>
+
+      <p> Ahmad Yani lahir di Jenar, Purwodadi, Purworejo pada tanggal 19 Juni 1922 dari pasangan M. Wongsorejo dan istrinya Murtini. Keluarga ini bekerja di sebuah pabrik gula milik seorang Belanda. Mulanya Ahmad Yani menempuh pendidikan HIS di Purworejo hanya sampai kelas I, lalu pindah ke HIS Magelang sejak kelas II. Ahmad Yani menamatkan HIS pada 1935 di Bogor dan meneruskan hingga MULO. Ia pindah ke Jakarta untuk menempuh sekolah AMS, tetapi terhenti karena Perang Dunia II. </p> <p> Pada tahun 1940, Yani meninggalkan sekolah menengah untuk menjalani pendidikan wajib militer sebagai tentara Hindia Belanda. Sebagai calon perwira, ia mengambil bidang topografi militer di Malang, Jawa Timur, tetapi pendidikan ini terputus karena invasi Jepang pada tahun 1942. Di tahun yang sama, Yani dan keluarganya pindah kembali ke Jawa Tengah. </p> <p> Ketika Hindia Belanda jatuh ke tangan Jepang, ia sempat ditangkap oleh pasukan Dai Nippon di Cimahi. Namun ia kemudian dibebaskan dan kembali ke Purworejo. Pada tahun 1943, ia bergabung menjadi anggota PETA (Pembela Tanah Air) yang dibentuk oleh penguasa Jepang dan menjalani pelatihan lanjut di Magelang. Setelah menyelesaikan pelatihan ini, Yani meminta untuk dilatih sebagai komandan peleton PETA dan menerima pendidikan di Bogor, Jawa Barat. Setelah selesai, ia dikirim kembali ke Magelang sebagai instruktur tentara. </p> <p> Pada tanggal 5 Desember 1944, ia menikah dengan Bandiah Yayu Ruliah, yang sebelumnya pernah menjadi guru mengetiknya. Dari perkawinan ini, mereka dianugerahi delapan orang anak. Setelah Kemerdekaan Indonesia, Yani bergabung dengan tentara republik yang baru terbentuk untuk berjuang melawan Belanda yang membonceng sekutu. Selama bulan-bulan pertama setelah Proklamasi, Yani memimpin batalion tentara dan menang dalam pertempuran melawan tentara Inggris di Magelang. Ia kemudian juga mempertahankan Magelang dari tentara Belanda dan mendapat julukan "Juru Selamat Magelang". Salah satu pencapaiannya adalah serangkaian serangan gerilya pada awal tahun 1949 untuk mengalihkan perhatian tentara Belanda, sementara Sri Sultan Hamengku Buwono IX dan Letnan Kolonel Soeharto mempersiapkan rencana Serangan Umum 1 Maret 1949 di Yogyakarta. </p> <p> Setelah pengakuan kedaulatan Indonesia oleh Belanda tahun 1949, Yani pindah ke Tegal, Jawa Tengah. Pada tahun 1952, ia mendapat tugas untuk memadamkan pemberontakan Darul Islam/Tentara Islam Indonesia (DI/TII) yang ingin mendirikan negara berdasarkan syariat Islam. Untuk menghadapi DI/TII, Yani membentuk pasukan khusus bernama Banteng Raiders. Dalam waktu tiga tahun, pemberontakan DI/TII di Jawa Tengah berhasil dipadamkan. Banteng Raiders juga berperan dalam memberantas PRRI, Permesta, dan dalam operasi pembebasan Irian Barat. </p> <p> Pada Desember 1955, Yani berangkat ke Amerika Serikat untuk belajar di Komando dan Staf Umum College, Fort Leavenworth, Kansas. Kembali pada tahun 1956, ia dipindahkan ke Markas Besar Angkatan Darat di Jakarta, di mana ia menjadi anggota staf umum untuk Abdul Haris Nasution. Di Markas Besar Angkatan Darat, Yani menjabat sebagai Asisten Logistik Kepala Staf Angkatan Darat sebelum menjadi Wakil Kepala Staf Angkatan Darat untuk organisasi dan kepegawaian. </p> <p> Pada bulan Agustus 1958, ia memerintahkan Operasi 17 Agustus terhadap Pemerintah Revolusioner Republik Indonesia di Sumatera Barat. Pasukannya berhasil merebut kembali Padang dan Bukittinggi. Keberhasilan ini membuatnya dipromosikan menjadi Wakil Kepala Angkatan Darat II pada 1 September 1962, kemudian menjadi Kepala Staf Angkatan Darat pada 28 Juni 1962, dan pada 21 Juli 1962 jabatan tersebut diubah menjadi Menteri/Panglima Angkatan Darat yang langsung bertanggung jawab kepada Presiden. Jenderal Abdul Haris Nasution sebagai pendahulunya diangkat menjadi Menko Hankam/KASAB. Ahmad Yani memegang posisi ini hingga ia gugur dalam G30S. Sebagai Presiden, Soekarno semakin dekat dengan PKI pada awal 1960-an. Yani yang sangat antikomunis menjadi waspada terhadap PKI, terutama setelah partai tersebut mendukung pembentukan Angkatan Kelima dan Soekarno mencoba menerapkan doktrin Nasakom di militer. Yani dan Nasution menunda ketika diperintahkan Soekarno pada 31 Mei 1965 untuk mempersiapkan rencana mempersenjatai rakyat. </p> <p> Pada dini hari 1 Oktober 1965, Gerakan 30 September mencoba menculik tujuh anggota staf umum Angkatan Darat. Sekitar 200 orang mengepung rumah Yani di Jalan Latuhahary No. 6, Menteng, Jakarta Pusat. Biasanya rumah Yani dijaga oleh sebelas tentara, dan seminggu sebelumnya enam orang tambahan ditugaskan, tetapi mereka tidak muncul pada malam itu. Yani dan anak-anaknya sedang tidur, sementara istrinya sedang keluar merayakan ulang tahunnya. Sejak pukul 21.00 pada malam 30 September, beberapa panggilan telepon misterius masuk ke rumah. Yani merasa ada firasat buruk malam itu. </p> <p> Saat penculik datang dan mengatakan bahwa Yani akan dibawa ke hadapan presiden, ia meminta waktu untuk mandi dan berganti pakaian. Ketika permintaan ini ditolak, Yani marah, menampar salah satu prajurit penculik, dan mencoba menutup pintu depan rumahnya. Salah satu penculik kemudian menembaknya, menewaskannya di tempat. Tubuhnya dibawa ke Lubang Buaya bersama jenazah para jenderal lain dan dibuang ke dalam sebuah sumur tua. </p> <p> Jenazah Yani dan para korban lainnya diangkat pada 4 Oktober, dan keesokan harinya mereka diberi pemakaman kenegaraan sebelum dimakamkan di Taman Makam Pahlawan Kalibata. Pada hari tersebut, Yani dan rekan-rekannya secara resmi dinyatakan sebagai Pahlawan Revolusi dan pangkatnya dinaikkan secara anumerta dari Letnan Jenderal menjadi Jenderal. </p> <p> Setelah kematian Yani, keluarganya pindah dari rumah tersebut. Istrinya kemudian membantu menjadikan rumah mereka sebagai museum publik yang dipertahankan sebagaimana kondisi pada Oktober 1965, termasuk lubang peluru di pintu dan dinding serta perabot asli. Banyak kota di Indonesia kini memiliki jalan dengan nama Jenderal Ahmad Yani. Namanya juga diabadikan pada Bandar Udara Jenderal Ahmad Yani di Semarang dan dua universitas, yaitu Universitas Jenderal Achmad Yani di Cimahi dan Universitas Jenderal Achmad Yani Yogyakarta. Keduanya berada di bawah Yayasan Kartika Eka Paksi milik TNI Angkatan Darat, tempat beliau mengabdi. </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Fungsi untuk Dropdown Desktop (Artikel)
+  function toggleDropdown(event) {
+    event.preventDefault();
+    const menu = document.getElementById('dropdown-menu');
+    // Menampilkan/menyembunyikan menu desktop
+    menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+  }
+
+  document.addEventListener("click", function (e) {
+    const menu = document.getElementById('dropdown-menu');
+    const dropdown = document.querySelector(".dropdown");
+
+    // Menyembunyikan dropdown desktop jika klik di luar
+    if (dropdown && !dropdown.contains(e.target)) {
+      menu.style.display = "none";
+    }
+  });
+
+
+  // --- Fungsi Sidebar Mobile ---
+  const sidebar = document.getElementById('sidebar');
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+  // Membuka sidebar
+  function openSidebar() {
+      // Mengambil lebar layar untuk menentukan lebar sidebar
+      const screenWidth = window.innerWidth;
+      let sidebarWidth = '250px';
+
+      if (screenWidth < 350) {
+          sidebarWidth = '90%';
+      } else if (screenWidth < 450) {
+          sidebarWidth = '300px';
+      }
+      
+      sidebar.style.width = sidebarWidth;
+      document.body.style.overflow = 'hidden'; // Nonaktifkan scroll body
+  }
+
+  hamburgerBtn.addEventListener('click', openSidebar);
+  
+  // Menutup sidebar
+  closeSidebarBtn.addEventListener('click', closeSidebar);
+
+  function closeSidebar() {
+      sidebar.style.width = '0';
+      document.body.style.overflow = ''; // Aktifkan scroll body
+      // Pastikan dropdown di sidebar tertutup
+      const activeDropdown = document.querySelector('.dropdown-menu-sidebar[style*="display: block"]');
+      if(activeDropdown) {
+          activeDropdown.style.display = 'none';
+      }
+  }
+
+  // Dropdown di dalam Sidebar
+  function toggleDropdownSidebar(event) {
+      event.preventDefault();
+      const dropdown = event.target.nextElementSibling;
+      if (dropdown.style.display === 'block') {
+          dropdown.style.display = 'none';
+      } else {
+          // Tutup dropdown lain (jika ada)
+          const allDropdowns = document.querySelectorAll('.dropdown-menu-sidebar');
+          allDropdowns.forEach(d => {
+              if (d !== dropdown) {
+                  d.style.display = 'none';
+              }
+          });
+          dropdown.style.display = 'block';
+      }
+  }
+
+</script>
+
+</body>
+</html>
